@@ -27,6 +27,23 @@ flowchart TD
  N --> O[Contact ou clôture selon décision]
 ```
 
+### Workflow sans LLM-as-a-Judge
+
+Cette architecture repose sur un LLM d'analyse, des contrôles
+déterministes JavaScript, un scoring configurable et une
+validation humaine à distance.
+
+![Workflow sans juge](screenshots/workflow_sans_juge.png)
+
+### Workflow avec LLM-as-a-Judge
+
+Cette architecture intègre un second LLM chargé d'auditer
+l'analyse initiale. En cas d'anomalie, une boucle de correction
+bornée permet de relancer l'analyse en tenant compte des
+observations du juge.
+
+![Workflow avec juge](screenshots/workflow_avec_juge.png)
+
 Les deux variantes utilisent le même barème qualitatif et les mêmes pondérations par défaut. Le diagramme est une vue logique simplifiée : dans la variante avec juge, les erreurs déterministes sont également transmises au juge, et un accord du juge ne suffit pas à les contourner.
 
 | | Sans juge | Avec juge |
